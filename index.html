@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My 18th Birthday</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: #fff0f6;
+    color: #57344f;
+}
+
+/* OPENING SCREEN */
+#openingScreen,
+#loading {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+    background:
+      linear-gradient(rgba(40,10,40,.5),rgba(40,10,40,.65)),
+      url("https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1400");
+    background-size: cover;
+    background-position: center;
+}
+
+.card {
+    max-width: 450px;
+    width: 100%;
+    padding: 45px 25px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 25px;
+    backdrop-filter: blur(8px);
+    animation: fade 1.5s ease;
+}
+
+.envelope {
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    margin: 20px 0;
+}
+
+p {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    line-height: 1.9;
+}
+
+button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    margin: 8px;
+    transition: .2s ease;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+.open-button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    background: #e99abe;
+}
+
+.open-button:hover {
+    background: #bd6594;
+}
+
+#loading {
+    display: none;
+    flex-direction: column;
+    animation: fade 1s ease;
+}
+
+#loading h1 {
+    font-size: 45px;
+}
+
+/* RSVP AND INVITATION */
+#rsvpStart,
+#yesForm,
+#noForm,
+#mainContent {
+    display: none;
+}
+
+/* Center the YES/NO section */
+#rsvpStart {
+    min-height: 100vh;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#rsvpStart .choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+#rsvpStart .choice button {
+    min-width: 230px;
+}
+
+section {
+    padding: 65px 20px;
+}
+
+h1, .section-title {
+    font-family: 'Great Vibes', cursive;
+    color: #c15c91;
+}
+
+#rsvpStart h1 {
+    font-size: 55px;
+}
+
+.section-title {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.yes {
+    background: #d66b9e;
+}
+
+.no {
+    background: #777;
+}
+
+.choice {
+    margin-top: 25px;
+}
+
+.form {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #edc6da;
+}
+
+.form h2 {
+    margin-bottom: 15px;
+}
+
+input, select, textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #e7b2cf;
+    border-radius: 12px;
+    font-family: inherit;
+}
+
+textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.form button {
+    width: 100%;
+}
+
+.intro {
+    max-width: 600px;
+    margin: auto;
+}
+
+.gallery {
+    max-width: 1000px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.details {
+    background: linear-gradient(135deg,#f8c9df,#ead5fa);
+}
+
+.details-card {
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    line-height: 2.5;
+}
+
+.guest-list {
+    max-width: 700px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    text-align: left;
+}
+
+.guest-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+.guest-box h3 {
+    color: #c15c91;
+    margin-bottom: 12px;
+}
+
+.guest-box ul {
+    padding-left: 22px;
+}
+
+footer {
+    padding: 40px 20px;
+    background: #56344e;
+    color: white;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:650px) {
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery img {
+        height: 170px;
+    }
+
+    .guest-list {
+        grid-template-columns: 1fr;
+    }
+
+    #rsvpStart h1 {
+        font-size: 46px;
+    }
+}
+
+#loading {
+    display: none;
+}
+
+#rsvpStart {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: OPENING ENVELOPE -->
+<div id="openingScreen">
+    <div class="card">
+        <div class="envelope">💌</div>
+        <p>YOU ARE CORDIALLY INVITED TO</p>
+        <h1>My 18th Birthday</h1>
+        <p>A SPECIAL CELEBRATION AWAITS YOU</p>
+        <button class="open-button" onclick="openInvitation()">
+            OPEN INVITATION ♡
+        </button>
+    </div>
+</div>
+
+<!-- TRANSITION: LOADING -->
+<div id="loading">
+    <div style="font-size:60px;">🌸</div>
+    <h1>Opening Your Invitation...</h1>
+    <p>PLEASE WAIT A MOMENT</p>
+</div>
+
+<!-- PAGE 2: YES OR NO CHOICES -->
+<section id="rsvpStart">
+    <h1>Will You Be Joining Us?</h1>
+    <p>Please let us know if you can celebrate with us!</p>
+
+    <div class="choice">
+        <button class="yes" onclick="showForm('yes')">
+            YES! I'LL BE THERE ❤️
+        </button>
+        <button class="no" onclick="showForm('no')">
+            SORRY, I CAN'T COME 💌
+        </button>
+    </div>
+</section>
+
+<!-- PAGE 3B: NO FORM -->
+<form class="form" id="noForm" onsubmit="submitNo(event)">
+    <h2>We'll Miss You! 💗</h2>
+    <input id="noName" placeholder="Enter your name" required>
+    <textarea id="reason" placeholder="Write your reason or message..." required></textarea>
+    <button class="no" type="submit">SEND MY MESSAGE</button>
+</form>
+
+<!-- PAGE 4: MAIN BIRTHDAY INVITATION -->
+<div id="mainContent">
+
+    <section id="welcome">
+        <h2 class="section-title">A Special Celebration</h2>
+        <p class="intro">
+            Turning eighteen is a beautiful milestone.
+            I would love to celebrate this special moment
+            with the people who make life meaningful.
+            Your presence would make my day unforgettable!
+        </p>
+    </section>
+
+    <section style="background:#fff8fb;">
+        <h2 class="section-title">Venue's</h2>
+        <div class="gallery">
+            <img src="karaoke.jpg" alt="Birthday cake">
+            <img src="pool.jpg" alt="Birthday decorations">
+            <img src="billiard.jpg" alt="Celebration table">
+
+        </div>
+    </section>
+
+    <section class="details">
+        <h2 class="section-title">The Celebration</h2>
+        <div class="details-card">
+            <h2>Tony's 18th Birthday</h2>
+            <p>📅 December 17, 2026</p>
+            <p>⏰ 5:00 PM</p>
+            <p>📍 Reynaldo's venue &amp; StayCation</p>
+        </div>
+    </section>
+
+    <section style="background:#fff8fb;">
+        <h2 class="section-title">Our Guest List</h2>
+        <div class="guest-list">
+            <div class="guest-box">
+                <h3>🌹 18 Roses</h3>
+                <ul id="rosesList"></ul>
+            </div>
+
+            <div class="guest-box">
+                <h3>🕯️ 18 Candles</h3>
+                <ul id="candlesList"></ul>
+            </div>
+
+            <div class="guest-box" style="grid-column:1/-1;">
+                <h3>💌 Messages</h3>
+                <ul id="messagesList"></ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Thank You!</h2>
+        <p>Can't wait to celebrate with you! ❤️</p>
+    </footer>
+</div>
+
+<script>
+function openInvitation() {
+    const opening = document.getElementById("openingScreen");
+    const loading = document.getElementById("loading");
+    const rsvp = document.getElementById("rsvpStart");
+
+    opening.style.display = "none";
+    loading.style.display = "flex";
+    rsvp.style.display = "none";
+
+    setTimeout(function() {
+        loading.style.display = "none";
+        rsvp.style.display = "flex";
+        window.scrollTo(0, 0);
+    }, 2000);
+}
+
+function showForm(choice) {
+    if (choice === "yes") {
+        showMainInvitation();
+    } else if (choice === "no") {
+        document.getElementById("rsvpStart").style.display = "none";
+        document.getElementById("noForm").style.display = "block";
+        document.getElementById("noForm").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+}
+
+function showMainInvitation() {
+    document.getElementById("rsvpStart").style.display = "none";
+    document.getElementById("noForm").style.display = "none";
+
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("welcome").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>
